@@ -87,12 +87,12 @@ visualizer.mount(app, '/debug-flow');
 
 ## 👨‍💻 Author & Credits
 
-Built with ❤️ for backend developers by **Mohit**.
+Engineered and maintained for backend developers by **Mohit**.
 
 * GitHub: [@Mohit040206](https://github.com/Mohit040206)
 * Repository: [api-flow-visualizer](https://github.com/Mohit040206/api-flow-visualizer)
 
-⭐ If you find this visualizer helpful in your projects, give it a star on GitHub!
+⭐ If you find this visualizer helpful in your projects, feel free to star the repository!
 
 ---
 

@@ -356,14 +356,23 @@ export const visualizer = {
         <body>
           <header>
             <div class="brand">
-              <h1>⚡ API Lifecycle Flow Visualizer</h1>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+              <h1>API Lifecycle Flow Visualizer</h1>
             </div>
             <div style="display: flex; align-items: center; gap: 12px;">
               <a href="https://github.com/Mohit040206/api-flow-visualizer" target="_blank" class="github-btn" title="View Mohit's GitHub">
                 <svg height="15" width="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
                 <span>Mohit</span>
               </a>
-              <button onclick="clearAllTraces()" class="clear-btn">🗑️ Clear History</button>
+              <button onclick="clearAllTraces()" class="clear-btn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                <span>Clear Traces</span>
+              </button>
               <div class="live-pill">
                 <span class="live-dot"></span>
                 LIVE AUTO-REFRESH
@@ -374,7 +383,10 @@ export const visualizer = {
           <main class="content-wrapper">
             <div id="traces">Loading failures...</div>
             <div class="footer-box">
-              <span>Built with ⚡ for Backend Developers by <a href="https://github.com/Mohit040206" target="_blank">Mohit (@Mohit040206)</a></span>
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 6px;"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                Engineered for Backend Developers by <a href="https://github.com/Mohit040206" target="_blank">Mohit (@Mohit040206)</a>
+              </span>
               <span>API Flow Visualizer v1.0.0 · MIT License</span>
             </div>
           </main>
@@ -396,9 +408,14 @@ export const visualizer = {
                     const isLast = idx === t.flow.length - 1;
                     const isCrashed = step.status === 'crashed';
                     const stageClass = 'stage-' + step.stage.toLowerCase();
-                    const statusIcon = isCrashed ? '❌' : '✅';
+                    const statusIcon = isCrashed
+                      ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'
+                      : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><polyline points="20 6 9 17 4 12"></polyline></svg>';
                     const statusText = isCrashed ? 'CRASHED' : 'PASSED';
                     const statusClass = isCrashed ? 'status-crashed' : 'status-passed';
+
+                    const fileIcon = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>';
+                    const reqIcon = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -1px; margin-right: 4px;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>';
 
                     return \`
                       <div class="pipeline-node \${isCrashed ? 'crashed' : 'passed'}">
@@ -409,9 +426,9 @@ export const visualizer = {
                           </span>
                         </div>
                         <div class="node-title" title="\${escapeHtml(step.label)}">\${escapeHtml(step.label)}</div>
-                        <div class="node-loc">\${step.file ? \`📍 \${escapeHtml(step.file)}:\${step.line}\` : '🌐 Inbound Request'}</div>
+                        <div class="node-loc">\${step.file ? \`\${fileIcon}\${escapeHtml(step.file)}:\${step.line}\` : \`\${reqIcon}Inbound Request\`}</div>
                       </div>
-                      \${!isLast ? '<div class="pipeline-connector">➔</div>' : ''}
+                      \${!isLast ? '<div class="pipeline-connector"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>' : ''}
                     \`;
                   }).join('');
 
