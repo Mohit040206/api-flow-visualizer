@@ -23,7 +23,7 @@ export const visualizer = {
         <html lang="en">
         <head>
           <meta charset="UTF-8">
-          <title>⚡ Backend Flow Visualizer</title>
+          <title>API Flow Visualizer</title>
           <style>
             * { box-sizing: border-box; }
             body {
