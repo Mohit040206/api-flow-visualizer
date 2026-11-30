@@ -1,0 +1,54 @@
+{
+  "name": "api-flow-visualizer",
+  "version": "1.0.0",
+  "description": "Interactive local visualizer for backend API request lifecycles and failures",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "author": "Mohit <https://github.com/Mohit040206>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mohit040206/api-flow-visualizer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mohit040206/api-flow-visualizer/issues"
+  },
+  "homepage": "https://github.com/Mohit040206/api-flow-visualizer#readme",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsup src/index.ts --format cjs,esm && tsc --emitDeclarationOnly",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "express",
+    "visualizer",
+    "api-testing",
+    "debugging",
+    "flowchart",
+    "backend-tools",
+    "error-tracking"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "express": ">=4.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "express": "^5.3.0",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
